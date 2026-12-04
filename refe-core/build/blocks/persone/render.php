@@ -35,7 +35,7 @@ $refe_attributi = get_block_wrapper_attributes(
 		$refe_guarda = sprintf( __( 'Leggi la presentazione di %s', 'refe-core' ), $refe_nome );
 		?>
 		<li class="refe-persona">
-			<div class="refe-persona__interno">
+			<div class="refe-persona__interno" data-refe-ingresso="manuale">
 				<div class="refe-persona__faccia refe-persona__fronte">
 					<?php
 					if ( has_post_thumbnail( $refe_p ) ) {

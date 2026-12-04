@@ -18,6 +18,15 @@
 		"linea": {
 			"type": "boolean",
 			"default": false
+		},
+		"navigazione": {
+			"type": "string",
+			"enum": [ "punti", "freccia", "entrambi" ],
+			"default": "punti"
+		},
+		"numero": {
+			"type": "boolean",
+			"default": true
 		}
 	},
 	"supports": {
@@ -35,6 +44,7 @@
 	},
 	"editorScript": "file:./index.js",
 	"style": [
+		"refe-comune",
 		"file:./style-index.css"
 	],
 	"viewScriptModule": "file:./view.js",

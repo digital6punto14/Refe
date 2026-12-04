@@ -82,6 +82,9 @@ if ( dati.titoli && 'IntersectionObserver' in window ) {
 		}
 	} );
 	document.querySelectorAll( '[data-refe-regola]:not([data-refe-anim])' ).forEach( ( el ) => prepara( el, dati.testi ) );
+	// Card che girano: titoli e testi entrano come nel resto del sito, ogni volta che compare la loro faccia (lo decide lo script del blocco).
+	document.querySelectorAll( '.refe-faccia :is(h2, h3, h4), .refe-persona__retro > strong' ).forEach( ( el ) => prepara( el, dati.titoli ) );
+	document.querySelectorAll( '.refe-faccia :is(p, li), .refe-persona__testo p' ).forEach( ( el ) => prepara( el, dati.testi ) );
 	if ( dati.titoli.tipo !== 'nessuna' ) {
 		document.querySelectorAll( '[data-refe-nitido]' ).forEach( ( el ) => {
 			el.dataset.refeAnim = 'nitido';

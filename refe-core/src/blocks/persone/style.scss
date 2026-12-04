@@ -1,6 +1,6 @@
 .wp-block-refe-persone.refe-persone { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--refe-spazio, 16px); margin: 0; padding: 0; list-style: none; }
 .refe-persona { position: relative; perspective: 1400px; }
-.refe-persona__interno { display: grid; min-height: 420px; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.4, .1, .2, 1); }
+.refe-persona__interno { display: grid; min-height: 420px; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.7, .1, .5, .9); }
 .refe-persona.is-girata .refe-persona__interno { transform: rotateY(180deg); }
 .refe-persona__faccia { grid-area: 1 / 1; position: relative; box-sizing: border-box; display: flex; flex-direction: column; padding: 16px; border-radius: 16px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; color: #fff; background: var(--refe-grana, none), radial-gradient(ellipse at 70% 15%, #1559d6b3, transparent 60%), var(--wp--preset--color--bright-blue, #003087); background-size: 180px 180px, auto, auto; }
 .refe-persona__fronte::before { content: ""; position: absolute; inset: 0; background: #fff; opacity: .07; mask: url("../../img/simbolo.svg") 50% 35% / 130% auto no-repeat; transition: scale .7s cubic-bezier(.2, .7, .2, 1); }
@@ -30,7 +30,7 @@
 }
 .editor-styles-wrapper .refe-persona__info { opacity: 1; transform: none; }
 /* Safari mostra in trasparenza le parti del fronte che hanno un livello proprio: a metà giro il fronte si nasconde. */
-.refe-persona__fronte { transition: visibility 0s .4s; }
+.refe-persona__fronte { transition: visibility 0s .46s; }
 .refe-persona.is-girata .refe-persona__fronte { visibility: hidden; }
-.refe-persona:not(.is-girata) .refe-persona__retro { visibility: hidden; transition: visibility 0s .4s; }
+.refe-persona:not(.is-girata) .refe-persona__retro { visibility: hidden; transition: visibility 0s .46s; }
 @media (prefers-reduced-motion: reduce) { .refe-persona__interno { transition: none; } }

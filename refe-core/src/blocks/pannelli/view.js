@@ -6,7 +6,8 @@ const elenco = [ ...document.querySelectorAll( '.refe-pannelli' ) ].map( ( el ) 
 	scena: el.querySelector( '.refe-pannelli__scena' ),
 	immagine: el.querySelector( '.refe-pannelli__immagine' ),
 	pannelli: [ ...el.querySelectorAll( '.refe-tappa' ) ],
-	punti: [ ...el.querySelectorAll( '.refe-pannelli__punti span' ) ],
+	punti: [ ...el.querySelectorAll( '.refe-pannelli__punti button' ) ],
+	scorri: el.querySelector( '.refe-pannelli__scorri' ),
 	casa: { x: 0, y: 0 },
 	attivo: -2,
 } ) );
@@ -44,10 +45,24 @@ function aggiorna() {
 		if ( attivo !== p.attivo ) {
 			p.attivo = attivo;
 			p.pannelli.forEach( ( x, i ) => x.querySelectorAll( '[data-refe-anim]' ).forEach( ( e ) => e.classList.toggle( 'is-entrato', i === attivo ) ) );
-			p.punti.forEach( ( d, i ) => d.classList.toggle( 'is-acceso', i === attivo ) );
+			p.punti.forEach( ( d, i ) => {
+				d.classList.toggle( 'is-acceso', i === attivo );
+				d.toggleAttribute( 'aria-current', i === attivo );
+			} );
+			p.scorri?.classList.toggle( 'is-finito', attivo === n - 1 );
 		}
 	} );
 }
+// Posizione di scorrimento in cui il passo i è a metà della sua permanenza.
+function vaiA( p, i ) {
+	const r = p.el.getBoundingClientRect();
+	const t = 0.17 + ( ( i + 0.5 ) / p.pannelli.length ) * 0.83;
+	scrollTo( { top: scrollY + r.top + t * ( r.height - innerHeight ), behavior: fermo() ? 'auto' : 'smooth' } );
+}
+elenco.forEach( ( p ) => {
+	p.punti.forEach( ( d, i ) => d.addEventListener( 'click', () => vaiA( p, i ) ) );
+	p.scorri?.addEventListener( 'click', () => vaiA( p, Math.min( p.pannelli.length - 1, p.attivo + 1 ) ) );
+} );
 function misura() {
 	elenco.forEach( ( p ) => {
 		p.el.classList.toggle( 'is-vivo', ! fermo() && innerHeight >= 560 );

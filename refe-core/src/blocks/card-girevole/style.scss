@@ -20,7 +20,7 @@
 .refe-illustrazione > .wp-block-image + .wp-block-image { position: absolute; right: -8px; bottom: -8px; width: clamp(42px, 32%, 62px); }
 .refe-illustrazione > .wp-block-image + .wp-block-image img { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 1; padding: 7px; border: 1px solid #adc5e8; border-radius: 11px; background: #f2f6fc; object-fit: contain; }
 .refe-girevole.gira-pronta .refe-girevole__facce { gap: 0; }
-.gira-pronta .refe-faccia { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .46s cubic-bezier(.22, .61, .36, 1); }
+.gira-pronta .refe-faccia { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .46s cubic-bezier(.7, .1, .5, .9); }
 .gira-pronta .refe-faccia--fronte { transform: rotateY(0deg); }
 .gira-pronta .refe-faccia--retro, .gira-pronta.is-girata .refe-faccia--fronte { transform: rotateY(-180deg); }
 .gira-pronta.is-girata .refe-faccia--fronte { transform: rotateY(180deg); }

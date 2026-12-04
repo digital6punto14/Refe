@@ -6,6 +6,9 @@ function gira( scheda, si ) {
 	const fronte = scheda.querySelector( '.refe-persona__fronte' );
 	const retro = scheda.querySelector( '.refe-persona__retro' );
 	scheda.classList.toggle( 'is-girata', si );
+	// I testi del retro entrano quando la card è di taglio (57,5% di 0,8 s, con questa curva).
+	clearTimeout( scheda.refeAttesa );
+	scheda.refeAttesa = setTimeout( () => retro.querySelectorAll( '[data-refe-anim]' ).forEach( ( e ) => e.classList.toggle( 'is-entrato', si ) ), 460 );
 	pulsante.setAttribute( 'aria-pressed', String( si ) );
 	pulsante.setAttribute( 'aria-label', si ? pulsante.dataset.chiudi : pulsante.dataset.apri );
 	fronte.setAttribute( 'aria-hidden', String( si ) );

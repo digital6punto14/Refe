@@ -494,6 +494,19 @@ return array(
 			'linea' => array(
 				'type' => 'boolean',
 				'default' => false
+			),
+			'navigazione' => array(
+				'type' => 'string',
+				'enum' => array(
+					'punti',
+					'freccia',
+					'entrambi'
+				),
+				'default' => 'punti'
+			),
+			'numero' => array(
+				'type' => 'boolean',
+				'default' => true
 			)
 		),
 		'supports' => array(
@@ -511,6 +524,7 @@ return array(
 		),
 		'editorScript' => 'file:./index.js',
 		'style' => array(
+			'refe-comune',
 			'file:./style-index.css'
 		),
 		'viewScriptModule' => 'file:./view.js',
