@@ -53,7 +53,7 @@ $refe_wrapper  = get_block_wrapper_attributes(
 ?>
 <div <?php echo $refe_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> data-wp-interactive="refe/filtri" <?php echo wp_interactivity_data_wp_context( $refe_contesto ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php if ( $refe_striscia && '' !== trim( $content ) ) : ?>
-		<div class="refe-news__testa"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Blocchi già resi. ?><?php echo Plugin::pausa( 'refe-news__pausa', __( 'Metti in pausa lo scorrimento delle news', 'refe-core' ), __( 'Riprendi lo scorrimento delle news', 'refe-core' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+		<div class="refe-news__testa"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Blocchi già resi. ?></div>
 		<?php
 	endif;
 	if ( ! $refe_striscia && $attributes['filtri'] && count( $refe_categorie ) > 1 ) {
@@ -76,4 +76,7 @@ $refe_wrapper  = get_block_wrapper_attributes(
 			<?php endforeach; ?>
 		</ul>
 	</div></div>
+	<?php if ( $refe_striscia ) : ?>
+		<?php echo Plugin::pausa( 'refe-news__pausa', __( 'Metti in pausa lo scorrimento delle news', 'refe-core' ), __( 'Riprendi lo scorrimento delle news', 'refe-core' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+	<?php endif; ?>
 </div>
