@@ -4,7 +4,7 @@ Tags: blocks, custom post types, settings
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,10 @@ The `build` folder is produced with @wordpress/scripts. The source code is in th
 * es-module-shims 2.8.4 by Guy Bedford, MIT License (assets/js/es-module-shims.LICENSE.txt). Loaded only in browsers without import maps.
 
 == Changelog ==
+
+= 1.0.5 =
+* Cover: the title no longer changes colour on mouse hover.
+* Refe cursor: the system arrow no longer shows on top of the symbol.
 
 = 1.0.4 =
 * Works in 2021 browsers (Safari 14.1, iOS 14.5, Chrome 88): es-module-shims where import maps are missing, small polyfills, CSS fallbacks.

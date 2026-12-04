@@ -154,6 +154,8 @@ function avvia() {
 				let scala = ps;
 				let ruota = ridotto.matches ? 0 : giro * 360;
 				scena.classList.toggle( 'staccato', p > 0.012 && p < 1 );
+				// Quando il simbolo è arrivato sul puntatore fa da cursore: la freccia di sistema sparisce.
+				radice.classList.toggle( 'refe-simbolo-cursore', conMouse && p > 0.85 && p < 1 );
 				if ( conMouse ) {
 					const vola = curva( limita( ( p - 0.4 ) / 0.55 ) );
 					ruota += vola * 360;
@@ -170,8 +172,11 @@ function avvia() {
 				blocchi.forEach( ( b ) => {
 					const vicino = conMouse && x > b.left - 70 && x < b.right + 70 && y - alto > b.top - 70 && y - alto < b.bottom + 70;
 					acceso ||= vicino;
+					// Il titolo non cambia colore: si illumina solo il testo sotto. La vicinanza al titolo scurisce comunque il fondo.
 					if ( vicino !== b.acceso ) {
-						b.el.classList.toggle( 'illuminato', vicino );
+						if ( b.el.tagName !== 'H1' ) {
+							b.el.classList.toggle( 'illuminato', vicino );
+						}
 						b.acceso = vicino;
 					}
 				} );

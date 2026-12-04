@@ -29,7 +29,9 @@ function avvia() {
 		return !! c?.closest( 'header.wp-block-template-part' ) && ! c.closest( '.wp-block-site-logo' );
 	};
 	const attivo = ( t ) => presente && ! fermo() && mouse.matches && ! document.querySelector( 'dialog[open]' ) && ( ! document.documentElement.classList.contains( 'refe-intro' ) || nelMenu( t ) );
+	const freccia = ( via ) => document.documentElement.classList.toggle( 'refe-senza-freccia', via );
 	function nascondi() {
+		freccia( false );
 		cancelAnimationFrame( fotogramma );
 		fotogramma = 0;
 		punta.classList.remove( 'is-visibile', 'su-link', 'is-premuto' );
@@ -50,6 +52,7 @@ function avvia() {
 		punta.classList.toggle( 'su-arancione', !! t?.closest( '.is-style-schema-solar-ember' ) );
 		punta.style.transform = `translate3d(${ x - larghezza / 2 }px,${ y - altezza / 2 }px,0)`;
 		punta.classList.add( 'is-visibile' );
+		freccia( ! punta.classList.contains( 'su-testata' ) );
 	}
 	document.addEventListener(
 		'pointermove',

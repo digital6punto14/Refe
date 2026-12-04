@@ -12,6 +12,9 @@
 .refe-cursore.is-premuto::after { transform: translate(-50%, -50%) scale(.88); }
 .refe-cursore.su-arancione { filter: brightness(0) invert(1); }
 .refe-intro .refe-cursore:not(.nel-menu) { display: none; }
+/* Mentre il simbolo Refe è visibile la freccia di sistema sparisce; sulla testata, dove il simbolo si nasconde, torna.
+   La classe la mette cursore.js: funziona anche nei browser senza :has(). */
+.refe-senza-freccia, .refe-senza-freccia *, .refe-simbolo-cursore, .refe-simbolo-cursore * { cursor: none !important; }
 .refe-onda { position: fixed; z-index: 1011; animation: refe-onda 220ms cubic-bezier(.2, .75, .25, 1) both; }
 @keyframes refe-onda { from { opacity: .85; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, -50%) scale(1.48); } }
 @media (prefers-reduced-motion: reduce) { .refe-cursore, .refe-onda { display: none; } }
