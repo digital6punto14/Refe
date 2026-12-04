@@ -10,9 +10,11 @@
 .refe-voce { flex: 0 0 calc((100% - var(--passo)) / 2); min-width: 0; }
 .refe-voce figure { display: flex; flex-direction: column; height: 100%; margin: 0; }
 .refe-voce blockquote { position: relative; margin: 0; padding: 58px 46px 50px; border: 0; color: inherit; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; text-align: center; }
-.refe-voce blockquote::before, .refe-voce blockquote::after { position: absolute; color: var(--refe-evidenza, var(--refe-evidenza-schema, var(--wp--preset--color--solar-ember-bright, #ff6a1d))); font-size: clamp(84px, 7vw, 118px); font-weight: 700; line-height: 1; }
-.refe-voce blockquote::before { content: "“"; left: 0; top: -14px; }
-.refe-voce blockquote::after { content: "”"; right: 0; bottom: -52px; }
+/* Virgolette in SVG, come nelle citazioni Refe; il colore segue lo schema della sezione. */
+.refe-voce blockquote::before, .refe-voce blockquote::after { content: ""; position: absolute; width: clamp(38px, 3.2vw, 52px); aspect-ratio: 104 / 80; background-color: var(--refe-evidenza, var(--refe-evidenza-schema, var(--wp--preset--color--solar-ember-bright, #ff6a1d))); mask: url("../../img/virgolette.svg") center / contain no-repeat; }
+.refe-voce blockquote::before { left: 0; top: 4px; }
+.refe-voce blockquote::after { right: 0; bottom: 0; transform: rotate(180deg); }
+@supports not (aspect-ratio: 1 / 1) { .refe-voce blockquote::before, .refe-voce blockquote::after { height: clamp(29px, 2.5vw, 40px); } }
 .refe-voce figcaption { margin-top: auto; padding-top: 18px; text-align: center; }
 .refe-voce figcaption strong { display: block; color: var(--refe-evidenza, var(--refe-evidenza-schema, var(--wp--preset--color--solar-ember-bright, #ff6a1d))); font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; }
 .refe-voce figcaption span { display: block; margin-top: 4px; font-size: 16px; }
