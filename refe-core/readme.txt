@@ -4,7 +4,7 @@ Tags: blocks, custom post types, settings
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,9 @@ The `build` folder is produced with @wordpress/scripts. The source code is in th
 * es-module-shims 2.8.4 by Guy Bedford, MIT License (assets/js/es-module-shims.LICENSE.txt). Loaded only in browsers without import maps.
 
 == Changelog ==
+
+= 1.0.7 =
+* Testimonials: quotation marks open from the vertical centre while the quote fades in; pause button centred below.
 
 = 1.0.6 =
 * Testimonials: SVG quotation marks, like the Refe quote graphics.

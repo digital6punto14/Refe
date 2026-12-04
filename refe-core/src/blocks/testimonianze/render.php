@@ -23,7 +23,7 @@ ob_start();
 	<div class="refe-voci__finestra"><ul class="refe-voci__pista">
 		<?php foreach ( $refe_voci as $refe_v ) : ?>
 			<li class="refe-voce"><figure>
-				<blockquote data-refe-testo><?php echo esc_html( Campi::testo( 'citazione', $refe_v->ID ) ); ?></blockquote>
+				<blockquote><span class="refe-voce__citazione"><?php echo esc_html( Campi::testo( 'citazione', $refe_v->ID ) ); ?></span></blockquote>
 				<figcaption><strong><?php echo esc_html( get_the_title( $refe_v ) ); ?></strong><span><?php echo esc_html( Campi::testo( 'ruolo', $refe_v->ID ) ); ?></span></figcaption>
 			</figure></li>
 		<?php endforeach; ?>

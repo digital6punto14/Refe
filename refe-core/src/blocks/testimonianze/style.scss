@@ -11,14 +11,24 @@
 .refe-voce figure { display: flex; flex-direction: column; height: 100%; margin: 0; }
 .refe-voce blockquote { position: relative; margin: 0; padding: 58px 46px 50px; border: 0; color: inherit; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; text-align: center; }
 /* Virgolette in SVG, come nelle citazioni Refe; il colore segue lo schema della sezione. */
-.refe-voce blockquote::before, .refe-voce blockquote::after { content: ""; position: absolute; width: clamp(38px, 3.2vw, 52px); aspect-ratio: 104 / 80; background-color: var(--refe-evidenza, var(--refe-evidenza-schema, var(--wp--preset--color--solar-ember-bright, #ff6a1d))); mask: url("../../img/virgolette.svg") center / contain no-repeat; }
+.refe-voce blockquote { --virgolette: clamp(38px, 3.2vw, 52px); }
+.refe-voce blockquote::before, .refe-voce blockquote::after { content: ""; position: absolute; width: var(--virgolette); aspect-ratio: 104 / 80; background-color: var(--refe-evidenza, var(--refe-evidenza-schema, var(--wp--preset--color--solar-ember-bright, #ff6a1d))); mask: url("../../img/virgolette.svg") center / contain no-repeat; }
 .refe-voce blockquote::before { left: 0; top: 4px; }
 .refe-voce blockquote::after { right: 0; bottom: 0; transform: rotate(180deg); }
-@supports not (aspect-ratio: 1 / 1) { .refe-voce blockquote::before, .refe-voce blockquote::after { height: clamp(29px, 2.5vw, 40px); } }
+@supports not (aspect-ratio: 1 / 1) { .refe-voce blockquote::before, .refe-voce blockquote::after { height: calc(var(--virgolette) * 80 / 104); } }
+.refe-voce__citazione { display: block; }
+/* Ingresso di una citazione: le virgolette partono dal centro verticale e arrivano al loro posto rallentando (ease-out),
+   intanto compare il testo. La classe is-animata la mette view.js: senza JavaScript o con movimento ridotto tutto è fermo. */
+.refe-voci.is-animata .refe-voce blockquote::before { transition: top .95s cubic-bezier(.16, 1, .3, 1), opacity .35s ease; }
+.refe-voci.is-animata .refe-voce blockquote::after { transition: bottom .95s cubic-bezier(.16, 1, .3, 1), opacity .35s ease; }
+.refe-voci.is-animata .refe-voce__citazione { transition: opacity .8s ease .2s, transform .8s cubic-bezier(.16, 1, .3, 1) .2s; }
+.refe-voci.is-animata .refe-voce:not(.is-entrata) blockquote::before { top: calc(50% - var(--virgolette) * 40 / 104); opacity: 0; }
+.refe-voci.is-animata .refe-voce:not(.is-entrata) blockquote::after { bottom: calc(50% - var(--virgolette) * 40 / 104); opacity: 0; }
+.refe-voci.is-animata .refe-voce:not(.is-entrata) .refe-voce__citazione { opacity: 0; transform: translateY(8px); }
 .refe-voce figcaption { margin-top: auto; padding-top: 18px; text-align: center; }
 .refe-voce figcaption strong { display: block; color: var(--refe-evidenza, var(--refe-evidenza-schema, var(--wp--preset--color--solar-ember-bright, #ff6a1d))); font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; }
 .refe-voce figcaption span { display: block; margin-top: 4px; font-size: 16px; }
-.refe-voci__pausa { margin: 22px 0 0 auto; }
+.refe-voci__pausa { display: flex; margin: 22px auto 0; }
 @media (max-width: 950px) {
 	.wp-block-refe-testimonianze.refe-voci { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 	.refe-voci__testo { padding: 0 0 24px; border-right: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 33%, transparent); }

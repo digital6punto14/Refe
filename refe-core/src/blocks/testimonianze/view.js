@@ -1,8 +1,17 @@
-/* Le schede scorrono una alla volta, con pausa. */
+/* Le schede scorrono una alla volta, con pausa. Ogni citazione entra con le virgolette che si aprono dal centro. */
 import { fermo, alCambio, pulsantePausa } from '../../comune/movimento';
 
 document.querySelectorAll( '.refe-voci__slider' ).forEach( ( slider ) => {
 	const pista = slider.querySelector( '.refe-voci__pista' );
+	const blocco = slider.closest( '.refe-voci' );
+	if ( blocco && ! fermo() && 'IntersectionObserver' in window ) {
+		const guarda = new IntersectionObserver(
+			( voci ) => voci.forEach( ( v ) => v.target.classList.toggle( 'is-entrata', v.isIntersecting ) ),
+			{ threshold: 0.6 }
+		);
+		pista.querySelectorAll( '.refe-voce' ).forEach( ( v ) => guarda.observe( v ) );
+		blocco.classList.add( 'is-animata' );
+	}
 	if ( pista.children.length < 2 ) {
 		return;
 	}
