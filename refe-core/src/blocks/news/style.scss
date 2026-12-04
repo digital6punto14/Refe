@@ -14,8 +14,9 @@
 .refe-news__testa > p a { text-decoration: none; }
 .refe-news__testa > p.is-style-freccia { gap: 18px; }
 .refe-news__testa > p.is-style-freccia::after { width: 17px; height: 14px; background: currentColor; }
-/* Pulsante di pausa sotto la striscia, a destra. */
-.refe-news__pausa { display: flex; margin: 16px 0 0 auto; }
+/* Pulsante di pausa sotto la striscia, allineato a destra come quello delle testimonianze, a 20 px dalle news
+   (16 px qui più i 4 px della striscia). Selettore più forte di .refe-pausa, che può arrivare dopo. */
+.wp-block-refe-news .refe-news__pausa { margin: 16px 0 0 auto; }
 .is-striscia .refe-news__finestra { container-type: inline-size; width: 100vw; margin-inline: calc(50% - 50vw); padding: 4px 0; overflow-x: auto; scrollbar-width: thin; }
 .is-striscia .refe-news__pista { display: flex; width: max-content; }
 .is-striscia .refe-news__elenco { display: flex; flex: 0 0 auto; padding-right: var(--refe-spazio, 12px); }

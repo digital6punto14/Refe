@@ -28,7 +28,8 @@
 .refe-voce figcaption { margin-top: auto; padding-top: 18px; text-align: center; }
 .refe-voce figcaption strong { display: block; color: var(--refe-evidenza, var(--refe-evidenza-schema, var(--wp--preset--color--solar-ember-bright, #ff6a1d))); font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; }
 .refe-voce figcaption span { display: block; margin-top: 4px; font-size: 16px; }
-.refe-voci__pausa { margin: 22px 0 0 auto; }
+/* In basso a destra; selettore più forte di .refe-pausa, che può arrivare dopo. */
+.wp-block-refe-testimonianze .refe-voci__pausa { margin: 22px 0 0 auto; }
 @media (max-width: 950px) {
 	.wp-block-refe-testimonianze.refe-voci { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 	.refe-voci__testo { padding: 0 0 24px; border-right: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 33%, transparent); }
